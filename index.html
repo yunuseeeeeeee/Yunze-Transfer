@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,14 +49,14 @@
 <body>
 <div class="container">
 
-    <nav class="nav"><div class="brand"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8z" fill="currentColor"/></svg>YUNZE</div><div class="nav-links"><button onclick="openPage('p2p')">How it works</button><button onclick="openPage('privacy')">Privacy</button></div></nav>
+    <nav class="nav"><div class="brand"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8z" fill="currentColor"/></svg>YUNZE</div><div class="nav-auth" id="navAuth"></div><div class="nav-links"><button onclick="openPage('p2p')">How it works</button><button onclick="openPage('privacy')">Privacy</button></div></nav>
 
     <!-- HOME VIEW -->
     <div id="viewHome" class="view active">
         <section class="hero">
-            <span class="pill" data-enter>Free &middot; Peer to peer &middot; No account</span>
+            <span class="pill" data-enter>Free &middot; Peer to peer &middot; Account optional</span>
             <h1 class="hero-title" data-enter>Files go straight from<br><span>one device to another.</span></h1>
-            <p class="hero-sub" data-enter>Yunze connects two devices directly. Nothing is uploaded to a server, nothing is stored, and you never sign up.</p>
+            <p class="hero-sub" data-enter>Yunze connects two devices directly. Nothing is uploaded to a server, nothing is stored, and you do not need an account.</p>
             <div class="hero-cta" data-enter><button class="btn btn-primary" onclick="openLaunch()">Start sending <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-cloud" href="#how">See how it works</a></div>
             <svg class="stage" viewBox="0 0 720 250" role="img" aria-label="Files flowing directly between two devices"><defs><radialGradient id="g"><stop offset="0" stop-color="#00d2ff" stop-opacity=".35"/><stop offset="1" stop-color="#00d2ff" stop-opacity="0"/></radialGradient></defs><ellipse cx="360" cy="125" rx="300" ry="90" fill="url(#g)"/><path id="p0" d="M120 105 C 300 45, 420 165, 600 105" class="wire"/><rect width="26" height="18" rx="4" class="chip"><animateMotion dur="3.0s" begin="0.0s" repeatCount="indefinite" rotate="auto"><mpath href="#p0"/></animateMotion></rect><path id="p1" d="M120 125 C 300 65, 420 185, 600 125" class="wire"/><rect width="26" height="18" rx="4" class="chip"><animateMotion dur="3.6s" begin="0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#p1"/></animateMotion></rect><path id="p2" d="M120 145 C 300 85, 420 205, 600 145" class="wire"/><rect width="26" height="18" rx="4" class="chip"><animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite" rotate="auto"><mpath href="#p2"/></animateMotion></rect><g transform="translate(18,40)"><rect width="92" height="170" rx="16" class="d1"/><rect x="9" y="14" width="74" height="142" rx="8" class="d2"/><rect x="20" y="30" width="52" height="8" rx="4" class="d3"/><rect x="20" y="46" width="34" height="8" rx="4" class="d3"/></g><g transform="translate(610,40)"><rect width="92" height="170" rx="16" class="d1"/><rect x="9" y="14" width="74" height="142" rx="8" class="d2"/><rect x="20" y="30" width="52" height="8" rx="4" class="d3"/><rect x="20" y="46" width="34" height="8" rx="4" class="d3"/></g></svg>
         </section>
@@ -77,7 +77,7 @@
             <article class="feat " data-reveal><div class="fi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/></svg></div><h3>Big files</h3><p>No attachment limits like email, so videos and archives are fine.</p></article></div></section>
         <section class="cmp"><h2 data-reveal>Why not email or a drive?</h2><div class="tw" data-reveal><table><thead><tr><th></th><th class="us">Yunze</th><th>Email</th><th>Cloud drive</th></tr></thead><tbody><tr><td>Account needed</td><td class="us">No</td><td>Yes</td><td>Yes</td></tr><tr><td>Stored on a server</td><td class="us">No</td><td>Yes</td><td>Yes</td></tr><tr><td>Works across networks</td><td class="us">Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Live, device to device</td><td class="us">Yes</td><td>No</td><td>No</td></tr><tr><td>Setup</td><td class="us">A 5-character code</td><td>Compose and attach</td><td>Upload, then share</td></tr></tbody></table></div></section>
         <section class="faq"><h2 data-reveal>Questions</h2>
-            <details data-reveal><summary>Is it really free?</summary><p>Yes. There is no account, no plan and no limit on how many rooms you create.</p></details>
+            <details data-reveal><summary>Is it really free?</summary><p>Yes. Sending is free and needs no account. An optional free account adds extras like saved devices.</p></details>
             <details data-reveal><summary>Are my files stored anywhere?</summary><p>In a room, files move directly between the two devices. They are not kept on a Yunze server. Cloud share is the exception, since it creates a link.</p></details>
             <details data-reveal><summary>Do both devices need to be online together?</summary><p>For a room, yes, keep both tabs open. If not, use Cloud share.</p></details>
             <details data-reveal><summary>Does it work on iPhone and Android?</summary><p>Yes, in any modern browser. Nothing to install.</p></details></section>
@@ -412,7 +412,7 @@ function toggleHelpModal() {
 
 <!-- Footer -->
 <footer class="foot"><div class="foot-in"><div class="brand"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8z" fill="currentColor"/></svg>YUNZE</div>
-<div class="foot-links"><button onclick="openPage('about')">About</button><button onclick="openPage('privacy')">Privacy</button><button onclick="openPage('security')">Security</button><a href="https://github.com/yunuseeeeeeee/Yunze-Transfer" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/yunze_official" target="_blank" rel="noopener">Instagram</a><a href="mailto:yunusemrecontact@proton.me">Contact</a></div>
+<div class="foot-links"><button onclick="openPage('about')">About</button><button onclick="openPage('privacy')">Privacy</button><button onclick="openPage('security')">Security</button><a href="terms.html">Terms</a><a href="https://github.com/yunuseeeeeeee/Yunze-Transfer" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/yunze_official" target="_blank" rel="noopener">Instagram</a><a href="mailto:yunusemrecontact@proton.me">Contact</a></div>
 <p>Yunze &copy; 2026. Built with WebRTC and PeerJS. Files travel between devices and are never stored automatically.</p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"></script>
@@ -732,5 +732,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLaunch(
 (function(){var els=document.querySelectorAll('[data-reveal]');if(!('IntersectionObserver' in window)){els.forEach(function(x){x.classList.add('in')});return}
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(x){io.observe(x)})})();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>

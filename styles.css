@@ -453,3 +453,13 @@ details p { color:var(--muted); line-height:1.65; margin-top:12px; max-width:40e
 .tips-icon { width:26px; height:26px; border-radius:50%; background:rgba(255,200,60,.15); color:#ffc83c; display:grid; place-items:center; font-weight:700; flex-shrink:0; } .tips-list .dot { width:6px; height:6px; border-radius:50%; background:var(--primary); display:inline-block; margin-top:8px; flex-shrink:0; }
 @media(max-width:900px){ .strip { grid-template-columns:1fr 1fr; } .strip div:nth-child(2) { border-right:none; } .strip div:nth-child(-n+2) { border-bottom:1px solid var(--line); } .uses,.cmp,.faq { padding:64px 0; } }
 .final { display:flex; flex-direction:column; align-items:center; }
+
+.nav-auth { margin-left:auto; margin-right:12px; position:relative; }
+.nav-links { margin-right:104px; }
+@media(max-width:900px){ .nav-auth { margin-right:110px; } }
+.auth-btn { background:#fff; color:#09090b; border:none; border-radius:99px; padding:9px 18px; font:600 .9rem Inter,sans-serif; cursor:pointer; transition:transform .2s; } .auth-btn:hover { transform:translateY(-1px); }
+.auth-avatar { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:#fff; font-weight:700; cursor:pointer; padding:0; overflow:hidden; display:grid; place-items:center; } .auth-avatar img { width:100%; height:100%; object-fit:cover; }
+.auth-pop { position:absolute; right:0; top:48px; min-width:230px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:8px; z-index:200; box-shadow:0 20px 50px -10px rgba(0,0,0,.6); }
+.auth-who { padding:10px 12px; display:flex; flex-direction:column; gap:2px; border-bottom:1px solid var(--line); margin-bottom:6px; } .auth-who span { color:var(--muted); font-size:.82rem; overflow:hidden; text-overflow:ellipsis; }
+.auth-pop button { width:100%; text-align:left; background:none; border:none; color:#fff; padding:10px 12px; border-radius:8px; cursor:pointer; font:inherit; } .auth-pop button:hover { background:rgba(255,255,255,.06); }
+.legal { max-width:720px; margin:0 auto; padding:24px 24px 96px; line-height:1.7; } .legal h1 { font-family:'Inter Tight',sans-serif; font-size:2.4rem; letter-spacing:-.03em; margin:24px 0 8px; } .legal h2 { font-size:1.2rem; margin:32px 0 8px; } .legal p,.legal li { color:var(--muted); } .legal ul { padding-left:20px; } .legal a { color:var(--primary); }
