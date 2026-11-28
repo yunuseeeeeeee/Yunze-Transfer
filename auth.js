@@ -41,14 +41,40 @@ function draw(view){
     if(r.data.session)closeModal();else msg('Check your email to confirm your account, then sign in.',1)})}
   else sb.auth.signInWithPassword({email:e,password:p}).then(function(r){if(r.error)msg(r.error.message);else closeModal()})};
 }
-function render(session){
+var cur=null;
+function fmt(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';if(b<1073741824)return (b/1048576).toFixed(1)+' MB';return (b/1073741824).toFixed(2)+' GB'}
+window.addEventListener('yunze:transfer',function(e){if(!sb||!cur)return;var d=e.detail||{};
+ sb.from('transfers').insert({user_id:cur.user.id,file_name:String(d.name||'file').slice(0,255),size_bytes:Math.max(0,Math.round(d.size||0)),direction:d.direction==='sent'?'sent':'received'}).then(function(){},function(){})});
+function openAccount(){
+ if(!sb||!cur)return;closeModal();modal=document.createElement('div');modal.className='am';
+ modal.innerHTML='<div class="am-card wide" role="dialog" aria-modal="true"><button class="am-x" aria-label="Close">&times;</button><div id="amBody"><h2>My account</h2><p class="am-sub">Loading...</p></div></div>';
+ document.body.appendChild(modal);modal.onclick=function(e){if(e.target===modal)closeModal()};modal.querySelector('.am-x').onclick=closeModal;
+ var uid=cur.user.id;
+ Promise.all([sb.from('profiles').select('room_name').eq('user_id',uid).maybeSingle(),sb.from('devices').select('id,name').eq('user_id',uid).order('created_at'),sb.from('transfers').select('file_name,size_bytes,direction,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(20)]).then(function(r){
+  var room=(r[0].data&&r[0].data.room_name)||'',devs=r[1].data||[],tr=r[2].data||[];
+  var b=document.getElementById('amBody');if(!b)return;
+  b.innerHTML='<h2>My account</h2><p class="am-sub">'+esc(cur.user.email)+'</p>'
+  +'<h3 class="am-h">Room name</h3><p class="am-sub">A fixed name instead of a random code. Letters, numbers and dashes, 3 to 24 characters.</p><div class="am-row"><input id="acRoom" type="text" maxlength="24" placeholder="my-room" value="'+esc(room)+'"><button class="am-main am-s" id="acSave">Save</button></div>'
+  +'<h3 class="am-h">My devices</h3><div id="acDevs">'+(devs.length?devs.map(function(d){return '<div class="am-li"><span>'+esc(d.name)+'</span><button class="am-link" data-del="'+esc(d.id)+'">Remove</button></div>'}).join(''):'<p class="am-sub">No devices yet.</p>')+'</div>'
+  +'<div class="am-row"><input id="acDev" type="text" maxlength="60" placeholder="Name this device"><button class="am-main am-s" id="acAdd">Add</button></div>'
+  +'<h3 class="am-h">Recent transfers</h3><div>'+(tr.length?tr.map(function(t){return '<div class="am-li"><span>'+(t.direction==='sent'?'Sent':'Received')+' &middot; '+esc(t.file_name)+'</span><span class="am-dim">'+fmt(t.size_bytes)+'</span></div>'}).join('')+'<button class="am-link" id="acClr">Clear history</button>':'<p class="am-sub">Nothing yet. Transfers you make while signed in appear here. Only the file name, size and date are saved, never the file.</p>')+'</div><p class="am-msg" id="amMsg"></p>';
+  document.getElementById('acSave').onclick=function(){var v=document.getElementById('acRoom').value.trim().toLowerCase();
+   if(v&&!/^[a-z0-9-]{3,24}$/.test(v))return msg('Use 3 to 24 letters, numbers or dashes.');
+   sb.from('profiles').upsert({user_id:uid,room_name:v||null,updated_at:new Date().toISOString()}).then(function(x){msg(x.error?(x.error.code==='23505'?'That name is taken.':x.error.message):'Saved.',!x.error)})};
+  document.getElementById('acAdd').onclick=function(){var v=document.getElementById('acDev').value.trim();if(!v)return msg('Enter a device name.');
+   sb.from('devices').insert({user_id:uid,name:v}).then(function(x){if(x.error)msg(x.error.message);else openAccount()})};
+  b.querySelectorAll('[data-del]').forEach(function(el){el.onclick=function(){sb.from('devices').delete().eq('id',el.getAttribute('data-del')).then(function(){openAccount()})}});
+  var c=document.getElementById('acClr');if(c)c.onclick=function(){sb.from('transfers').delete().eq('user_id',uid).then(function(){openAccount()})};
+ },function(){var b=document.getElementById('amBody');if(b)b.innerHTML='<h2>My account</h2><p class="am-msg">Could not load your data. Try again later.</p>'});
+}
+function render(session){cur=session;
  if(!session){box.innerHTML='<button class="auth-btn" id="aIn">Sign in</button>';document.getElementById('aIn').onclick=function(){openModal('in')};return}
  var u=session.user,m=u.user_metadata||{},name=m.full_name||m.name||u.email||'Account',pic=m.avatar_url||m.picture;
  box.innerHTML='<button class="auth-avatar" id="aMenu" aria-label="Account menu">'+(pic?'<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">':'<span>'+esc(name.charAt(0).toUpperCase())+'</span>')+'</button>'
- +'<div class="auth-pop" id="aPop" hidden><div class="auth-who"><b>'+esc(name)+'</b><span>'+esc(u.email)+'</span></div><button id="aOut">Sign out</button></div>';
+ +'<div class="auth-pop" id="aPop" hidden><div class="auth-who"><b>'+esc(name)+'</b><span>'+esc(u.email)+'</span></div><button id="aAcct">My account</button><button id="aOut">Sign out</button></div>';
  var pop=document.getElementById('aPop');
  document.getElementById('aMenu').onclick=function(e){e.stopPropagation();pop.hidden=!pop.hidden};
- document.getElementById('aOut').onclick=signOut;
+ document.getElementById('aOut').onclick=signOut;document.getElementById('aAcct').onclick=function(){openAccount()};
 }
 document.addEventListener('click',function(){var p=document.getElementById('aPop');if(p)p.hidden=true});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});

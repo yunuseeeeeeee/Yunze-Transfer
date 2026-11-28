@@ -250,6 +250,7 @@ async function sendChatMessage() {
             S.conn.send({ type: 'file-meta', id: bubbleId, name: file.name, size: file.size, totalChunks, batchId, batchIndex: i });
             await _doSendChunks(file, bubbleId, batchId, i, files.length);
             S.conn.send({ type: 'file-end', id: bubbleId });
+            window.dispatchEvent(new CustomEvent('yunze:transfer',{detail:{name:file.name,size:file.size,direction:'sent'}}));
             _updateSenderBatchProgress(batchId, i + 1, files.length);
         }
         S.conn.send({ type: 'batch-end', batchId });
@@ -263,6 +264,7 @@ async function sendChatMessage() {
         S.conn.send({ type: 'file-meta', id: bubbleId, name: file.name, size: file.size, totalChunks });
         await _doSendChunks(file, bubbleId);
         S.conn.send({ type: 'file-end', id: bubbleId });
+        window.dispatchEvent(new CustomEvent('yunze:transfer',{detail:{name:file.name,size:file.size,direction:'sent'}}));
         _setSendProgress(bubbleId, 100, 'Sent ✓');
         setTimeout(() => {
             const spEl = document.getElementById('sp-' + bubbleId);
@@ -1048,9 +1050,12 @@ function handleData(data) {
             }
             break;
         }
-        case 'file-end':
+        case 'file-end': {
+            const _rb = S.recvBuffers[data.id];
+            if (_rb) window.dispatchEvent(new CustomEvent('yunze:transfer',{detail:{name:_rb.name,size:_rb.total,direction:'received'}}));
             assembleFile(data.id);
             break;
+        }
         case 'batch-end':
             _finalizeBatchBubble(data.batchId);
             break;

@@ -475,3 +475,11 @@ details p { color:var(--muted); line-height:1.65; margin-top:12px; max-width:40e
 .am-main { width:100%; margin-top:14px; background:var(--primary); color:#04121a; border:none; border-radius:12px; padding:14px; font:600 1rem Inter,sans-serif; cursor:pointer; }
 .am-msg { min-height:1.2em; margin-top:12px; font-size:.85rem; color:#ff8a8a; } .am-msg.ok { color:#6ee7a8; }
 .am-foot { display:flex; justify-content:space-between; gap:12px; margin-top:8px; font-size:.85rem; } .am-foot a { color:var(--primary); cursor:pointer; }
+
+.am-card.wide { max-width:560px; } .am-h { font-size:1rem; margin:22px 0 4px; }
+.am-row { display:flex; gap:8px; margin-top:8px; } .am-row input { flex:1; margin-top:0 !important; } .am-s { width:auto; margin-top:0; padding:0 20px; }
+.am-li { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:.92rem; } .am-li span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .am-dim { color:var(--muted); flex-shrink:0; }
+.am-link { background:none; border:none; color:var(--primary); cursor:pointer; font:inherit; font-size:.85rem; padding:8px 0; }
+.am-card.wide .am-sub { margin:4px 0 8px; }
+.am input[type=text] { width:100%; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px 14px; color:#fff; font:inherit; } .am input[type=text]:focus { outline:none; border-color:rgba(0,210,255,.5); box-shadow:0 0 0 3px rgba(0,210,255,.12); }
+.am-s { min-height:46px; border-radius:12px; font-weight:600; }
