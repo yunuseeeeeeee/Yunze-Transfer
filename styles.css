@@ -483,3 +483,7 @@ details p { color:var(--muted); line-height:1.65; margin-top:12px; max-width:40e
 .am-card.wide .am-sub { margin:4px 0 8px; }
 .am input[type=text] { width:100%; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px 14px; color:#fff; font:inherit; } .am input[type=text]:focus { outline:none; border-color:rgba(0,210,255,.5); box-shadow:0 0 0 3px rgba(0,210,255,.12); }
 .am-s { min-height:46px; border-radius:12px; font-weight:600; }
+
+.auth-pop { width:max-content; max-width:min(320px,calc(100vw - 32px)); }
+.auth-who b,.auth-who span { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(max-width:900px){ .auth-pop { position:fixed; top:68px; left:16px; right:16px; width:auto; max-width:none; } }
