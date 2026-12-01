@@ -497,3 +497,9 @@ details p { color:var(--muted); line-height:1.65; margin-top:12px; max-width:40e
 @keyframes pulseDot { 0%,100%{opacity:.25} 50%{opacity:1} }
 .copy-hint { font-size:.8rem; letter-spacing:.5px; }
 #csDropZone { background:var(--bg); border-color:var(--line) !important; border-width:1px !important; }
+
+.acct { padding:96px 0; border-top:1px solid var(--line); } .acct h2 { font-family:'Inter Tight',sans-serif; font-size:clamp(1.8rem,3.6vw,2.8rem); letter-spacing:-.035em; line-height:1.1; max-width:18em; }
+.acct-sub { color:var(--muted); margin-top:14px; max-width:36em; line-height:1.6; }
+.acct-cta { margin-top:28px; } .acct-cta .btn { width:auto; padding:15px 30px; } .signed-in .acct-cta { display:none; }
+.yes { color:#6ee7a8; font-weight:600; } .soon { color:var(--primary); font-weight:600; } .no { color:rgba(255,255,255,.3); }
+@media(max-width:900px){ .acct { padding:64px 0; } }

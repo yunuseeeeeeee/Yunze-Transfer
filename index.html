@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="styles.css?v=13">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,6 +77,9 @@
             <article class="feat " data-reveal><div class="fi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></div><h3>Across the world</h3><p>Send to a friend in another country with just a code.</p></article>
             <article class="feat " data-reveal><div class="fi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/></svg></div><h3>Big files</h3><p>No attachment limits like email, so videos and archives are fine.</p></article></div></section>
         <section class="cmp"><h2 data-reveal>Why not email or a drive?</h2><div class="tw" data-reveal><table><thead><tr><th></th><th class="us">Yunze</th><th>Email</th><th>Cloud drive</th></tr></thead><tbody><tr><td>Account needed</td><td class="us">No</td><td>Yes</td><td>Yes</td></tr><tr><td>Stored on a server</td><td class="us">No</td><td>Yes</td><td>Yes</td></tr><tr><td>Works across networks</td><td class="us">Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Live, device to device</td><td class="us">Yes</td><td>No</td><td>No</td></tr><tr><td>Setup</td><td class="us">A 5-character code</td><td>Compose and attach</td><td>Upload, then share</td></tr></tbody></table></div></section>
+        <section class="acct"><h2 data-reveal>Free for everyone. Better with an account.</h2><p class="acct-sub" data-reveal>Sending never needs an account. A free one adds a few things on top, and more over time.</p>
+<div class="tw" data-reveal><table><thead><tr><th></th><th>No account</th><th class="us">Free account</th></tr></thead><tbody><tr><td>Send files directly, device to device</td><td><span class="yes">Included</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>Chat while you send</td><td><span class="yes">Included</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>Cloud Share links</td><td><span class="yes">Included</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>Random room codes</td><td><span class="yes">Included</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>Your own room name</td><td><span class="no">—</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>Display name</td><td><span class="no">—</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>Saved devices</td><td><span class="no">—</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>Recent transfer history</td><td><span class="no">—</span></td><td class="us"><span class="yes">Included</span></td></tr><tr><td>One-tap connect between your devices</td><td><span class="no">—</span></td><td class="us"><span class="soon">Coming soon</span></td></tr><tr><td>More features as Yunze grows</td><td><span class="no">—</span></td><td class="us"><span class="soon">Over time</span></td></tr></tbody></table></div>
+<div class="acct-cta" data-reveal><button class="btn btn-primary" onclick="openSignUp()">Create a free account</button></div></section>
         <section class="faq"><h2 data-reveal>Questions</h2>
             <details data-reveal><summary>Is it really free?</summary><p>Yes. Sending is free and needs no account. An optional free account adds extras like saved devices.</p></details>
             <details data-reveal><summary>Are my files stored anywhere?</summary><p>In a room, files move directly between the two devices. They are not kept on a Yunze server. Cloud share is the exception, since it creates a link.</p></details>
@@ -734,6 +737,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLaunch(
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(x){io.observe(x)})})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="auth.js?v=4"></script>
+<script src="auth.js?v=5"></script>
 </body>
 </html>

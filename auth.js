@@ -81,7 +81,8 @@ function openAccount(){
 function setRoomName(n){window.yunzeRoomName=n||null;var old=document.getElementById('rnBox');if(old)old.remove();
  var b=document.querySelector('button[onclick="createRoom()"]');if(!n||!b)return;
  var l=document.createElement('label');l.id='rnBox';l.className='rn';l.innerHTML='<input type="checkbox" id="useRoomName" checked><span>Use my room name <b>'+esc(n)+'</b></span>';b.insertAdjacentElement('afterend',l)}
-function render(session){cur=session;if(!session)setRoomName(null);else sb&&sb.from('profiles').select('room_name').eq('user_id',session.user.id).maybeSingle().then(function(r){setRoomName(r.data&&r.data.room_name)},function(){});
+window.openSignUp=function(){openModal('up')};
+function render(session){cur=session;document.body.classList.toggle('signed-in',!!session);if(!session)setRoomName(null);else sb&&sb.from('profiles').select('room_name').eq('user_id',session.user.id).maybeSingle().then(function(r){setRoomName(r.data&&r.data.room_name)},function(){});
  if(!session){box.innerHTML='<button class="auth-btn" id="aIn">Sign in</button>';document.getElementById('aIn').onclick=function(){openModal('in')};return}
  var u=session.user,m=u.user_metadata||{},name=dispName(u),pic=m.avatar_url||m.picture;
  box.innerHTML='<button class="auth-avatar" id="aMenu" aria-label="Account menu">'+(pic?'<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">':'<span>'+esc(name.charAt(0).toUpperCase())+'</span>')+'</button>'
