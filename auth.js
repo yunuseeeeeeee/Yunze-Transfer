@@ -71,14 +71,17 @@ function openAccount(){
   document.getElementById('acNameSave').onclick=function(){saveName(document.getElementById('acName').value,function(){msg('Saved.',1)})};
   document.getElementById('acSave').onclick=function(){var v=document.getElementById('acRoom').value.trim().toLowerCase();
    if(v&&!/^[a-z0-9-]{3,24}$/.test(v))return msg('Use 3 to 24 letters, numbers or dashes.');
-   sb.from('profiles').upsert({user_id:uid,room_name:v||null,updated_at:new Date().toISOString()}).then(function(x){msg(x.error?(x.error.code==='23505'?'That name is taken.':x.error.message):'Saved.',!x.error)})};
+   sb.from('profiles').upsert({user_id:uid,room_name:v||null,updated_at:new Date().toISOString()}).then(function(x){if(!x.error)setRoomName(v||null);msg(x.error?(x.error.code==='23505'?'That name is taken.':x.error.message):'Saved.',!x.error)})};
   document.getElementById('acAdd').onclick=function(){var v=document.getElementById('acDev').value.trim();if(!v)return msg('Enter a device name.');
    sb.from('devices').insert({user_id:uid,name:v}).then(function(x){if(x.error)msg(x.error.message);else openAccount()})};
   b.querySelectorAll('[data-del]').forEach(function(el){el.onclick=function(){sb.from('devices').delete().eq('id',el.getAttribute('data-del')).then(function(){openAccount()})}});
   var c=document.getElementById('acClr');if(c)c.onclick=function(){sb.from('transfers').delete().eq('user_id',uid).then(function(){openAccount()})};
  },function(){var b=document.getElementById('amBody');if(b)b.innerHTML='<h2>My account</h2><p class="am-msg">Could not load your data. Try again later.</p>'});
 }
-function render(session){cur=session;
+function setRoomName(n){window.yunzeRoomName=n||null;var old=document.getElementById('rnBox');if(old)old.remove();
+ var b=document.querySelector('button[onclick="createRoom()"]');if(!n||!b)return;
+ var l=document.createElement('label');l.id='rnBox';l.className='rn';l.innerHTML='<input type="checkbox" id="useRoomName" checked><span>Use my room name <b>'+esc(n)+'</b></span>';b.insertAdjacentElement('afterend',l)}
+function render(session){cur=session;if(!session)setRoomName(null);else sb&&sb.from('profiles').select('room_name').eq('user_id',session.user.id).maybeSingle().then(function(r){setRoomName(r.data&&r.data.room_name)},function(){});
  if(!session){box.innerHTML='<button class="auth-btn" id="aIn">Sign in</button>';document.getElementById('aIn').onclick=function(){openModal('in')};return}
  var u=session.user,m=u.user_metadata||{},name=dispName(u),pic=m.avatar_url||m.picture;
  box.innerHTML='<button class="auth-avatar" id="aMenu" aria-label="Account menu">'+(pic?'<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">':'<span>'+esc(name.charAt(0).toUpperCase())+'</span>')+'</button>'

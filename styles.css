@@ -487,3 +487,6 @@ details p { color:var(--muted); line-height:1.65; margin-top:12px; max-width:40e
 .auth-pop { width:max-content; max-width:min(320px,calc(100vw - 32px)); }
 .auth-who b,.auth-who span { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 @media(max-width:900px){ .auth-pop { position:fixed; top:68px; left:16px; right:16px; width:auto; max-width:none; } }
+
+.rn { display:flex; gap:10px; align-items:center; margin-top:12px; font-size:.88rem; color:var(--muted); cursor:pointer; } .rn input { accent-color:var(--primary); } .rn b { color:#fff; }
+.room-code-big { overflow-wrap:anywhere; font-size:clamp(1.6rem,7vw,3rem); } #joinCode { font-size:clamp(1.1rem,5vw,1.8rem); }

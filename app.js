@@ -616,13 +616,14 @@ function parseQR(data) {
             } catch(e) {}
         }
         if (!code) {
-            const match = data.trim().toUpperCase().match(/[A-Z0-9]{5}/);
+            const match = data.trim().toLowerCase().match(/[a-z0-9][a-z0-9-]{2,23}/);
             if (match) code = match[0];
         }
 
-        if (code && code.length === 5 && /^[A-Z0-9]{5}$/.test(code)) {
+        code = normCode(code);
+        if (code.length >= 3) {
             // Fill the input but don't auto-join yet
-            document.getElementById('joinCode').value = code.toUpperCase();
+            document.getElementById('joinCode').value = showCode(code);
 
             const isIOS = isIOSDevice() || isIOSChromeBrowser();
 
@@ -760,10 +761,13 @@ function copyRoomLink() {
 // Host peer ID is deterministic ("yunze-XXXXX"), guest gets a random one
 
 function peerIdOf(code) { return 'yunze-' + code.toLowerCase(); }
+function normCode(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '').slice(0, 24); }
+function showCode(c) { return c.length === 5 ? c.toUpperCase() : c; }
 
 function createRoom() {
     S.role = 'host';
-    S.roomCode = rndCode();
+    const _useName = document.getElementById('useRoomName');
+    S.roomCode = (_useName && _useName.checked && window.yunzeRoomName) ? window.yunzeRoomName : rndCode();
     _showConnect('Creating Room...', S.roomCode, 'Connecting to PeerJS server...');
 
     S.peer = new Peer(peerIdOf(S.roomCode), { debug: 0 });
@@ -807,8 +811,9 @@ function createRoom() {
 
 function joinRoom() {
     stopQRScan();
-    let code = document.getElementById('joinCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
-    if (code.length < 5) { toast('⚠️ Enter a 5-character room code'); return; }
+    let code = normCode(document.getElementById('joinCode').value);
+    if (code.length < 3) { toast('⚠️ Enter a room code or room name'); return; }
+    code = showCode(code);
 
     S.role = 'guest';
     S.roomCode = code;
@@ -1525,7 +1530,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Init
 document.getElementById('joinCode').addEventListener('input', function() {
-    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
+    this.value = this.value.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);
 });
 document.getElementById('joinCode').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom(); });
 
@@ -1533,9 +1538,9 @@ window.addEventListener('load', () => {
     const p = new URLSearchParams(location.search);
     const room = p.get('room');
     if (room) {
-        const code = room.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
-        if (code.length === 5) {
-            document.getElementById('joinCode').value = code;
+        const code = normCode(room);
+        if (code.length >= 3) {
+            document.getElementById('joinCode').value = showCode(code);
             setTimeout(joinRoom, 500);
         }
     }
