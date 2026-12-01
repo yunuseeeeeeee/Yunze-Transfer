@@ -78,7 +78,7 @@ function showView(n) {
 }
 function showErr(msg) {
     const b = document.getElementById('errBox');
-    b.textContent = '⚠️ ' + msg;
+    b.textContent = '' + msg;
     b.style.display = 'block';
 }
 function fileEmoji(name) {
@@ -138,7 +138,7 @@ function addBubble(side, contentHtml, id) {
     const delBtn = document.createElement('button');
     delBtn.className = 'bubble-delete-btn';
     delBtn.title = 'Delete message';
-    delBtn.innerHTML = '🗑 Delete';
+    delBtn.innerHTML = 'Delete';
     delBtn.addEventListener('click', () => {
         wrap.style.animation = 'fadeOut 0.18s ease forwards';
         setTimeout(() => wrap.remove(), 180);
@@ -199,7 +199,7 @@ function recvFileBubbleHtml(id, name, size) {
                 <div class="progress-text" style="font-size:0.73rem;color:rgba(255,255,255,0.45);margin-top:3px;text-align:right;">Receiving...</div>
             </div>
             <div id="recv-actions-${id}" class="file-bubble-actions">
-                <span style="color:rgba(255,255,255,0.3);font-size:0.78rem;">⏳ Waiting...</span>
+                <span style="color:rgba(255,255,255,0.3);font-size:0.78rem;">Waiting...</span>
             </div>
             <div id="mp-${id}"></div>
         </div>`;
@@ -228,7 +228,7 @@ function clearAttachment() {
 
 // Send chat message
 async function sendChatMessage() {
-    if (!S.isConnected || !S.conn) { toast('⚠️ Not connected'); return; }
+    if (!S.isConnected || !S.conn) { toast('Not connected'); return; }
     const textEl = document.getElementById('chatTextInput');
     const text = textEl ? textEl.value.trim() : '';
     const files = S.pendingFiles.slice();
@@ -255,7 +255,7 @@ async function sendChatMessage() {
         }
         S.conn.send({ type: 'batch-end', batchId });
         _finalizeSenderBatchBubble(batchId, files);
-        log(`✅ Batch sent: ${files.length} files`, 'success');
+        log(`Batch sent: ${files.length} files`, 'success');
     } else if (files.length === 1) {
         const file = files[0];
         const bubbleId = Math.random().toString(36).substr(2, 9);
@@ -280,7 +280,7 @@ async function sendChatMessage() {
                 S._senderBlobUrls.push(prevUrl);
             }
         }
-        log(`✅ Sent: ${esc(file.name)}`, 'success');
+        log(`Sent: ${esc(file.name)}`, 'success');
     }
 
     // Send text message
@@ -377,7 +377,7 @@ async function startQRScan() {
     }
 
     btn.style.display = 'none';
-    statusEl.textContent = '⏳ Starting camera...';
+    statusEl.textContent = 'Starting camera...';
 
     try {
         let stream;
@@ -409,15 +409,15 @@ async function startQRScan() {
         }, 5000);
 
         if ('BarcodeDetector' in window) {
-            statusEl.textContent = '🔍 Scanning with native detector...';
+            statusEl.textContent = 'Scanning with native detector...';
             _scanWithBarcodeDetector(video, statusEl);
         } else {
-            statusEl.textContent = '🔍 Scanning... (hold QR steady)';
+            statusEl.textContent = 'Scanning... (hold QR steady)';
             _scanWithJsQR(video, statusEl);
         }
 
     } catch(e) {
-        statusEl.textContent = '⚠️ ' + e.message;
+        statusEl.textContent = '' + e.message;
         btn.style.display = '';
     }
 }
@@ -433,7 +433,7 @@ async function _scanWithBarcodeDetector(video, statusEl) {
             if (codes.length > 0 && codes[0].rawValue) {
                 clearInterval(S.scanInterval);
                 stopQRScan();
-                statusEl.textContent = '✅ QR detected!';
+                statusEl.textContent = 'QR detected!';
                 parseQR(codes[0].rawValue);
             }
         } catch(e) {}
@@ -467,7 +467,7 @@ function _scanWithJsQR(video, statusEl) {
         if (code && code.data) {
             clearInterval(S.scanInterval);
             stopQRScan();
-            statusEl.textContent = '✅ QR detected!';
+            statusEl.textContent = 'QR detected!';
             parseQR(code.data);
         }
     }, 100);
@@ -582,7 +582,7 @@ function scanQRFromPhoto(input) {
     const file = input.files && input.files[0];
     if (!file) return;
     const statusEl = document.getElementById('scanStatus') || document.getElementById('scanStatusDesktop');
-    if (statusEl) statusEl.textContent = '⏳ Scanning...';
+    if (statusEl) statusEl.textContent = 'Scanning...';
     input.value = '';
 
     _getExifOrientation(file, orientation => {
@@ -592,13 +592,13 @@ function scanQRFromPhoto(input) {
             URL.revokeObjectURL(url);
             const result = _jsqrScan(img, orientation);
             if (result) {
-                if (statusEl) statusEl.textContent = '✅ QR detected!';
+                if (statusEl) statusEl.textContent = 'QR detected!';
                 parseQR(result);
             } else {
-                if (statusEl) statusEl.textContent = '❌ Not found. Hold steady, good light, QR fills frame.';
+                if (statusEl) statusEl.textContent = 'Not found. Hold steady, good light, QR fills frame.';
             }
         };
-        img.onerror = () => { URL.revokeObjectURL(url); if (statusEl) statusEl.textContent = '❌ Could not load image.'; };
+        img.onerror = () => { URL.revokeObjectURL(url); if (statusEl) statusEl.textContent = 'Could not load image.'; };
         img.src = url;
     });
 }
@@ -644,15 +644,15 @@ function parseQR(data) {
                 if (btn) btn.style.display = 'none';
             }
 
-            if (statusEl) statusEl.textContent = '✅ QR detected! Press Join to connect.';
+            if (statusEl) statusEl.textContent = 'QR detected! Press Join to connect.';
 
         } else {
-            if (statusEl) statusEl.textContent = '❌ Invalid QR. Try again.';
+            if (statusEl) statusEl.textContent = 'Invalid QR. Try again.';
             const isIOS = isIOSDevice();
             if (!isIOS) setTimeout(startQRScan, 1500);
         }
     } catch(e) {
-        if (statusEl) statusEl.textContent = '❌ Could not read QR. Try manual entry.';
+        if (statusEl) statusEl.textContent = 'Could not read QR. Try manual entry.';
     }
 }
 
@@ -750,11 +750,11 @@ function _clipboardFallback(text) {
 // Copy / share
 function copyRoomCode() {
     copyToClipboard(S.roomCode);
-    toast('📋 Code copied: ' + S.roomCode);
+    toast('Code copied: ' + S.roomCode);
 }
 function copyRoomLink() {
     copyToClipboard(buildUrl());
-    toast('🔗 Link copied!');
+    toast('Link copied!');
 }
 
 // PeerJS
@@ -812,7 +812,7 @@ function createRoom() {
 function joinRoom() {
     stopQRScan();
     let code = normCode(document.getElementById('joinCode').value);
-    if (code.length < 3) { toast('⚠️ Enter a room code or room name'); return; }
+    if (code.length < 3) { toast('Enter a room code or room name'); return; }
     code = showCode(code);
 
     S.role = 'guest';
@@ -867,8 +867,8 @@ function _wireConn(conn, connectTimeout) {
         const tipsBanner = document.getElementById('transferTipsBanner');
         if (tipsBanner) tipsBanner.style.display = 'flex';
         _acquireWakeLock();
-        addSystemMsg('🔒 Secure P2P connection established · ' + (S.role === 'host' ? 'You are the host' : 'You joined as guest'));
-        log('🔒 Secure P2P connection established! (' + (S.role === 'host' ? 'Host' : 'Guest') + ')', 'success');
+        addSystemMsg('Secure P2P connection established · ' + (S.role === 'host' ? 'You are the host' : 'You joined as guest'));
+        log('Secure P2P connection established! (' + (S.role === 'host' ? 'Host' : 'Guest') + ')', 'success');
     });
     conn.on('data', handleData);
     conn.on('close', () => {
@@ -878,9 +878,9 @@ function _wireConn(conn, connectTimeout) {
         const partialBatches = Object.values(S.recvBatches).filter(b => b.received < b.total);
         const partialSingle = Object.values(S.recvBuffers).length > 0;
         if (partialBatches.length > 0 || partialSingle) {
-            addSystemMsg('⚠️ Connection lost — some files may be incomplete. Already completed files are still available.');
+            addSystemMsg('Connection lost — some files may be incomplete. Already completed files are still available.');
         } else {
-            addSystemMsg('⚠️ Connection closed');
+            addSystemMsg('Connection closed');
         }
         log('Connection closed.', 'warning');
         const dot = document.getElementById('statusDot');
@@ -892,7 +892,7 @@ function _wireConn(conn, connectTimeout) {
         if (msgs) {
             const btnWrap = document.createElement('div');
             btnWrap.style.cssText = 'text-align:center;margin:10px 0;';
-            btnWrap.innerHTML = `<button onclick="resetApp()" style="background:rgba(0,210,255,0.12);border:1px solid rgba(0,210,255,0.3);color:var(--primary);border-radius:12px;padding:10px 22px;cursor:pointer;font-size:0.85rem;font-weight:600;transition:all 0.2s;" onmouseover="this.style.background='rgba(0,210,255,0.22)'" onmouseout="this.style.background='rgba(0,210,255,0.12)'">🔄 Start New Session</button>`;
+            btnWrap.innerHTML = `<button onclick="resetApp()" style="background:rgba(0,210,255,0.12);border:1px solid rgba(0,210,255,0.3);color:var(--primary);border-radius:12px;padding:10px 22px;cursor:pointer;font-size:0.85rem;font-weight:600;transition:all 0.2s;" onmouseover="this.style.background='rgba(0,210,255,0.22)'" onmouseout="this.style.background='rgba(0,210,255,0.12)'">Start New Session</button>`;
             msgs.appendChild(btnWrap);
             msgs.scrollTop = msgs.scrollHeight;
         }
@@ -945,7 +945,7 @@ async function csUpload() {
     const progressBar = document.getElementById('csProgressBar');
     const progressText = document.getElementById('csProgressText');
     btn.disabled = true;
-    btn.textContent = '⏳ Uploading...';
+    btn.textContent = 'Uploading...';
     progress.style.display = 'block';
     progressBar.style.width = '10%';
     progressText.textContent = 'Connecting to gofile.io...';
@@ -968,13 +968,13 @@ async function csUpload() {
         const linkEl = document.getElementById('csResultLink');
         linkEl.href = _csLink;
         linkEl.textContent = _csLink;
-        document.getElementById('csLinkTtl').textContent = '⏳ Link valid for ~10 days of inactivity (gofile.io)';
-        btn.textContent = '✅ Uploaded';
+        document.getElementById('csLinkTtl').textContent = 'Link valid for ~10 days of inactivity (gofile.io)';
+        btn.textContent = 'Uploaded';
         setTimeout(() => { progress.style.display = 'none'; }, 1500);
     } catch(e) {
-        progressText.textContent = '❌ Upload failed: ' + e.message;
+        progressText.textContent = 'Upload failed: ' + e.message;
         btn.disabled = false;
-        btn.textContent = '☁️ Upload & Get Link';
+        btn.textContent = 'Upload & Get Link';
     }
 }
 
@@ -1017,7 +1017,7 @@ function resetApp() {
     const tipsBanner = document.getElementById('transferTipsBanner');
     if (tipsBanner) tipsBanner.style.display = 'none';
     const msgs = document.getElementById('chatMessages');
-    if (msgs) msgs.innerHTML = '<div class="chat-system-msg">🔒 WebRTC encrypted · Files transferred directly peer-to-peer — not stored on servers</div>';
+    if (msgs) msgs.innerHTML = '<div class="chat-system-msg">WebRTC encrypted · Files transferred directly peer-to-peer — not stored on servers</div>';
     clearAttachment();
     showView('Home');
 }
@@ -1039,7 +1039,7 @@ function handleData(data) {
             break;
         case 'file-meta':
             S.recvBuffers[data.id] = { chunks:{}, total:data.size, name:data.name, received:0, totalChunks:data.totalChunks, batchId: data.batchId || null, batchIndex: data.batchIndex != null ? data.batchIndex : null };
-            log(`📥 Receiving: ${esc(data.name)} (${fmtSize(data.size)})`, 'info');
+            log(`Receiving: ${esc(data.name)} (${fmtSize(data.size)})`, 'info');
             if (!data.batchId) _addRecvItem(data.id, data.name, data.size);
             break;
         case 'file-chunk': {
@@ -1103,10 +1103,10 @@ function _createBatchBubble(batchId, total, names, sizes) {
                 <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
                 <div class="progress-text">Receiving...</div>
             </div>
-            <span class="batch-select-all" onclick="_batchToggleAll('${batchId}')">☑ Select / Deselect All</span>
+            <span class="batch-select-all" onclick="_batchToggleAll('${batchId}')">Select / Deselect All</span>
             <div class="batch-file-list">${fileRows}</div>
             <div class="batch-actions" id="bact-${batchId}">
-                <span style="color:rgba(255,255,255,0.3);font-size:0.78rem;">⏳ Waiting for files...</span>
+                <span style="color:rgba(255,255,255,0.3);font-size:0.78rem;">Waiting for files...</span>
             </div>
         </div>`;
     addBubble('theirs', html, 'rbatch-wrap-' + batchId);
@@ -1165,7 +1165,7 @@ function _finalizeBatchBubble(batchId) {
         prog.querySelector('.progress-text').textContent = 'All received ✓';
         setTimeout(() => { prog.style.display = 'none'; }, 1500);
     }
-    addSystemMsg(`✅ ${S.recvBatches[batchId]?.total || ''} files received — select and save`);
+    addSystemMsg(`${S.recvBatches[batchId]?.total || ''} files received — select and save`);
 }
 
 function _buildBatchActions(batchId) {
@@ -1175,7 +1175,7 @@ function _buildBatchActions(batchId) {
 
     const saveAllBtn = document.createElement('button');
     saveAllBtn.className = 'btn-sm btn-sm-dl';
-    saveAllBtn.textContent = '💾 Save All';
+    saveAllBtn.textContent = 'Save All';
     saveAllBtn.addEventListener('click', () => _saveBatchSelected(batchId, true));
     actEl.appendChild(saveAllBtn);
 
@@ -1200,7 +1200,7 @@ function _saveBatchSelected(batchId, all) {
         const f = S.recvFiles[fileId];
         if (f) { triggerDl(f.url, f.name); savedCount++; }
     });
-    toast(`💾 Saving ${savedCount} file${savedCount !== 1 ? 's' : ''}...`);
+    toast(`Saving ${savedCount} file${savedCount !== 1 ? 's' : ''}...`);
 }
 
 function _setRecvProgress(id, pct) {
@@ -1218,7 +1218,7 @@ async function uploadToFileIO(blob, filename) {
 
     // 1) gofile.io - unlimited size, CORS-friendly, 10-day retention
     try {
-        log('☁️ Uploading to gofile.io...', 'info');
+        log('Uploading to gofile.io...', 'info');
         const srvRes = await fetch('https://api.gofile.io/servers');
         if (!srvRes.ok) throw new Error('Server list HTTP ' + srvRes.status);
         const srvJson = await srvRes.json();
@@ -1235,7 +1235,7 @@ async function uploadToFileIO(blob, filename) {
         return j.data.downloadPage;
     } catch (e) {
         errors.push('gofile: ' + e.message);
-        log('⚠️ gofile.io failed, trying litterbox...', 'warning');
+        log('gofile.io failed, trying litterbox...', 'warning');
     }
 
     // 2) litterbox.catbox.moe - 1 GB, 72-hour retention
@@ -1253,7 +1253,7 @@ async function uploadToFileIO(blob, filename) {
         return url2;
     } catch (e) {
         errors.push('litterbox: ' + e.message);
-        log('⚠️ litterbox failed, trying 0x0.st...', 'warning');
+        log('litterbox failed, trying 0x0.st...', 'warning');
     }
 
     // 3) 0x0.st - 512 MB, semi-permanent
@@ -1273,10 +1273,10 @@ async function uploadToFileIO(blob, filename) {
 }
 
 function _uploadServiceLabel(url) {
-    if (url.includes('gofile.io'))   return '🔗 gofile.io';
-    if (url.includes('catbox.moe'))  return '🔗 litterbox';
-    if (url.includes('0x0.st'))      return '🔗 0x0.st';
-    return '🔗 Share Link';
+    if (url.includes('gofile.io'))   return 'gofile.io';
+    if (url.includes('catbox.moe'))  return 'litterbox';
+    if (url.includes('0x0.st'))      return '0x0.st';
+    return 'Share Link';
 }
 
 function assembleFile(id) {
@@ -1290,7 +1290,7 @@ function assembleFile(id) {
     }
     const hasMissing = missing.length > 0;
     if (hasMissing) {
-        log(`❌ Transfer incomplete: ${missing.length} chunk(s) missing for "${esc(buf.name)}". File may be corrupted.`, 'error');
+        log(`Transfer incomplete: ${missing.length} chunk(s) missing for "${esc(buf.name)}". File may be corrupted.`, 'error');
     }
     const blob = new Blob(parts);
     const url = URL.createObjectURL(blob);
@@ -1316,7 +1316,7 @@ function assembleFile(id) {
             }
         }
         delete S.recvBuffers[id];
-        log(`✅ Received: ${esc(buf.name)} (${fmtSize(buf.total)})`, 'success');
+        log(`Received: ${esc(buf.name)} (${fmtSize(buf.total)})`, 'success');
         return;
     }
 
@@ -1330,11 +1330,11 @@ function assembleFile(id) {
     }, 1200);
 
     if (hasMissing) {
-        addSystemMsg(`⚠️ "${buf.name}" received with ${missing.length} missing chunk(s) — file may be corrupted`);
+        addSystemMsg(`"${buf.name}" received with ${missing.length} missing chunk(s) — file may be corrupted`);
     } else {
-        addSystemMsg(`✅ "${buf.name}" received — tap Save to download`);
+        addSystemMsg(`"${buf.name}" received — tap Save to download`);
     }
-    log(`✅ Received: ${esc(buf.name)} (${fmtSize(buf.total)})`, 'success');
+    log(`Received: ${esc(buf.name)} (${fmtSize(buf.total)})`, 'success');
 
     const mpEl = document.getElementById('mp-' + id);
     if (mpEl) {
@@ -1345,7 +1345,7 @@ function assembleFile(id) {
     function _mkSaveDl() {
         const btn = document.createElement('button');
         btn.className = 'btn-sm btn-sm-dl';
-        btn.textContent = '💾 Save';
+        btn.textContent = 'Save';
         btn.addEventListener('click', () => triggerDl(url, buf.name));
         return btn;
     }
@@ -1353,7 +1353,7 @@ function assembleFile(id) {
     function _mkShareBtn() {
         const btn = document.createElement('button');
         btn.className = 'btn-sm btn-sm-link';
-        btn.textContent = '☁️ Get Share Link';
+        btn.textContent = 'Get Share Link';
         btn.addEventListener('click', () => requestShareLink(id, btn));
         return btn;
     }
@@ -1372,8 +1372,8 @@ function copyShareLink(url, btn) {
     if (url.includes('gofile.io'))  ttl = '10 days (public link)';
     else if (url.includes('catbox.moe')) ttl = '72h';
     else if (url.includes('0x0.st')) ttl = 'long-term';
-    toast('🔗 Link copied! Valid: ' + ttl);
-    if (btn) { const orig = btn.textContent; btn.textContent = '✅ Copied!'; setTimeout(() => btn.textContent = orig, 2200); }
+    toast('Link copied! Valid: ' + ttl);
+    if (btn) { const orig = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 2200); }
 }
 
 // Get Share Link button — confirm before uploading
@@ -1400,7 +1400,7 @@ function _doUploadAndShowLink(id, triggerBtn) {
     const actEl = document.getElementById('recv-actions-' + id);
 
     if (triggerBtn) {
-        triggerBtn.textContent = '⏳ Uploading...';
+        triggerBtn.textContent = 'Uploading...';
         triggerBtn.disabled = true;
     }
 
@@ -1418,16 +1418,16 @@ function _doUploadAndShowLink(id, triggerBtn) {
                     actEl.appendChild(shareBtn);
                 }
             }
-            log('✅ Shareable link ready: ' + shareUrl, 'success');
+            log('Shareable link ready: ' + shareUrl, 'success');
         })
         .catch(err => {
             if (triggerBtn) {
-                triggerBtn.textContent = '🔄 Retry';
+                triggerBtn.textContent = 'Retry';
                 triggerBtn.disabled = false;
                 triggerBtn.onclick = () => _doUploadAndShowLink(id, triggerBtn);
             }
-            log('❌ ' + err.message, 'error');
-            toast('❌ Upload failed. Tap Retry to try again.');
+            log('' + err.message, 'error');
+            toast('Upload failed. Tap Retry to try again.');
         });
 }
 
@@ -1514,7 +1514,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (overlay) overlay.classList.remove('active');
         const files = e.dataTransfer && e.dataTransfer.files;
         if (!files || !files.length) return;
-        if (!S.isConnected) { toast('⚠️ Connect to a room first to send files'); return; }
+        if (!S.isConnected) { toast('Connect to a room first to send files'); return; }
         handleFiles(files);
     });
 

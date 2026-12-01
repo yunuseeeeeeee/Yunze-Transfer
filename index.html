@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -116,7 +116,7 @@
                             <li>Tap the <strong style="color:rgba(255,255,255,0.85);">link notification</strong> that appears</li>
                         </ol>
                         <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.07);">
-                            <span style="font-size:0.8rem;color:rgba(255,255,255,0.35);">⚠️ Older devices may not show a link. In that case, ask the host for the <strong style="color:rgba(255,255,255,0.5);">5-character room code</strong> and type it in the <em>Enter Code</em> tab.</span>
+                            <span style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Older devices may not show a link. In that case, ask the host for the <strong style="color:rgba(255,255,255,0.5);">5-character room code</strong> and type it in the <em>Enter Code</em> tab.</span>
                         </div>
                     </div>
 
@@ -130,11 +130,11 @@
                     </div>
                     <canvas id="qrCanvas" style="position:absolute;top:-9999px;left:-9999px;"></canvas>
                     <div id="scanStatusDesktop">—</div>
-                    <button class="btn btn-secondary" id="startScanBtn" onclick="startQRScan()" style="max-width:240px;margin:12px auto 0;">📷 Start Camera</button>
+                    <button class="btn btn-secondary" id="startScanBtn" onclick="startQRScan()" style="max-width:240px;margin:12px auto 0;">Start Camera</button>
                     <button id="stopScanBtn" onclick="stopQRScan();this.style.display='none';document.getElementById('startScanBtn').style.display='block';" style="display:none;max-width:240px;margin:8px auto 0;width:100%;padding:12px;background:rgba(255,68,68,0.12);border:1px solid rgba(255,68,68,0.3);border-radius:14px;color:rgba(255,120,120,0.9);font-size:0.92rem;font-weight:600;cursor:pointer;">✕ Stop Camera</button>
                     <div style="margin-top:12px;text-align:center;">
                         <label style="display:inline-block;padding:8px 18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);border-radius:10px;cursor:pointer;color:rgba(255,255,255,0.5);font-size:0.82rem;">
-                            🖼 Upload QR Image
+                            Upload QR Image
                             <input type="file" accept="image/*" id="qrGalleryInputDesktop" class="hidden" onchange="scanQRFromPhoto(this)">
                         </label>
                     </div>
@@ -142,7 +142,7 @@
                     <!-- Desktop QR result card -->
                     <div id="qrResultCardDesktop" style="display:none;text-align:center;margin-top:16px;">
                         <div style="background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.25);border-radius:16px;padding:18px 16px;margin-bottom:14px;">
-                            <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:2px;margin-bottom:10px;">✅ QR CODE DETECTED</div>
+                            <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:2px;margin-bottom:10px;">QR CODE DETECTED</div>
                             <div id="qrResultCodeDesktop" style="font-size:1.8rem;font-weight:800;color:var(--primary);font-family:'Courier New',monospace;letter-spacing:8px;text-shadow:0 0 20px rgba(0,210,255,0.5);margin-bottom:6px;">—</div>
                             <div id="qrResultLinkDesktop" style="font-size:0.72rem;color:rgba(255,255,255,0.28);word-break:break-all;margin-top:4px;"></div>
                         </div>
@@ -164,19 +164,19 @@
         <div class="main-card">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
                 <button onclick="showView('Home')" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);border-radius:10px;padding:6px 13px;cursor:pointer;font-size:0.82rem;">← Back</button>
-                <h3 style="margin:0;font-size:1rem;color:rgba(255,255,255,0.9);">☁️ Cloud Share</h3>
+                <h3 style="margin:0;font-size:1rem;color:rgba(255,255,255,0.9);">Cloud Share</h3>
             </div>
 
             <!-- TABS -->
             <div class="tabs" style="margin-bottom:18px;">
-                <div class="tab active" id="csTabUpload" onclick="switchCloudTab('upload')">📤 Upload & Get Link</div>
-                <div class="tab" id="csTabDownload" onclick="switchCloudTab('download')">📥 Link → Download</div>
+                <div class="tab active" id="csTabUpload" onclick="switchCloudTab('upload')">Upload & Get Link</div>
+                <div class="tab" id="csTabDownload" onclick="switchCloudTab('download')">Link to download</div>
             </div>
 
             <!-- UPLOAD PANEL -->
             <div id="csPanelUpload">
                 <div id="csDropZone" onclick="document.getElementById('csFileInput').click()" style="border:2px dashed rgba(0,210,255,0.35);border-radius:14px;padding:32px 20px;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:14px;" onmouseover="this.style.borderColor='rgba(0,210,255,0.7)';this.style.background='rgba(0,210,255,0.07)'" onmouseout="this.style.borderColor='rgba(0,210,255,0.35)';this.style.background='transparent'">
-                    <div style="font-size:2rem;margin-bottom:8px;">📁</div>
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:34px;height:34px;color:var(--primary);margin-bottom:8px"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
                     <div style="color:rgba(255,255,255,0.7);font-size:0.9rem;font-weight:600;">Tap to select file</div>
                     <div style="color:rgba(255,255,255,0.35);font-size:0.75rem;margin-top:4px;">Any file type · Uploaded to gofile.io</div>
                 </div>
@@ -201,7 +201,7 @@
                 <button id="csUploadBtn" onclick="csUpload()" disabled style="width:100%;padding:13px;background:linear-gradient(135deg,rgba(0,210,255,0.3),rgba(58,123,213,0.3));border:1px solid rgba(0,210,255,0.4);color:rgba(150,230,255,0.6);border-radius:14px;cursor:not-allowed;font-size:0.95rem;font-weight:600;transition:all 0.2s;">☁️ Upload & Get Link</button>
 
                 <div id="csLinkResult" style="display:none;margin-top:14px;background:rgba(0,210,100,0.08);border:1px solid rgba(0,210,100,0.25);border-radius:12px;padding:12px 14px;">
-                    <div style="font-size:0.75rem;color:rgba(0,210,100,0.7);margin-bottom:6px;font-weight:600;">✅ Upload successful</div>
+                    <div style="font-size:0.75rem;color:rgba(0,210,100,0.7);margin-bottom:6px;font-weight:600;">Upload successful</div>
                     <div style="display:flex;align-items:center;gap:8px;">
                         <a id="csResultLink" href="#" target="_blank" style="flex:1;font-size:0.8rem;color:var(--primary);word-break:break-all;text-decoration:none;"></a>
                         <button id="csCopyBtn" onclick="csCopyLink()" style="background:rgba(0,210,255,0.12);border:1px solid rgba(0,210,255,0.3);color:var(--primary);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:0.75rem;font-weight:600;white-space:nowrap;transition:all 0.2s;">Copy</button>
@@ -237,14 +237,14 @@
                 <div class="room-display" onclick="copyRoomCode()">
                     <div style="color:rgba(255,255,255,0.55);font-size:0.85rem;margin-bottom:6px;letter-spacing:2px;">ROOM CODE</div>
                     <div class="room-code-big" id="hostRoomCode">—</div>
-                    <div class="copy-hint">📋 Click to copy</div>
+                    <div class="copy-hint">Click to copy</div>
                 </div>
                 <div class="share-row">
-                    <button class="btn-outline" onclick="copyRoomCode()">📋 Copy Code</button>
-                    <button class="btn-outline" onclick="copyRoomLink()">🔗 Copy Link</button>
-                    <button class="btn-outline" onclick="showQR()">📱 Show QR</button>
+                    <button class="btn-outline" onclick="copyRoomCode()">Copy Code</button>
+                    <button class="btn-outline" onclick="copyRoomLink()">Copy Link</button>
+                    <button class="btn-outline" onclick="showQR()">Show QR</button>
                 </div>
-                <p style="text-align:center;color:rgba(255,255,255,0.45);font-size:0.86rem;margin-top:18px;">⏳ Waiting for guest to connect...</p>
+                <p style="text-align:center;color:rgba(255,255,255,0.45);font-size:0.86rem;margin-top:18px;"><span class="wait-dot"></span>Waiting for the other device to connect</p>
                 <div class="net-badge" style="margin:10px auto;">Works from any network</div>
             </div>
 
@@ -343,7 +343,7 @@
 
 <div class="modal" id="qrModal">
     <div class="modal-box">
-        <h3>📱 Scan to Join</h3>
+        <h3>Scan to Join</h3>
         <div id="qrcode"></div>
         <p style="color:rgba(255,255,255,0.5);font-size:0.83rem;margin-top:9px;">Room: <span id="qrRoom" style="color:var(--primary);font-weight:700;font-family:'Courier New',monospace;letter-spacing:4px;"></span></p>
         <p style="color:rgba(255,255,255,0.38);font-size:0.78rem;margin-top:5px;">Works from any network</p>
@@ -354,7 +354,7 @@
 <!-- Copy modal — shown when the clipboard API doesn't work in iOS Chrome -->
 <div class="modal" id="copyModal">
     <div class="modal-box">
-        <h3>📋 Copy Link</h3>
+        <h3>Copy Link</h3>
         <p style="color:rgba(255,255,255,0.5);font-size:0.83rem;margin-bottom:14px;">Hold & select all, then copy:</p>
         <input id="copyModalInput" type="text" readonly
             style="width:100%;padding:14px;background:rgba(0,0,0,0.4);border:2px solid rgba(0,210,255,0.4);border-radius:12px;color:var(--primary);font-family:'Courier New',monospace;font-size:0.82rem;text-align:center;word-break:break-all;outline:none;">
@@ -365,10 +365,10 @@
 <!-- Share confirm modal -->
 <div class="modal" id="shareConfirmModal">
     <div class="modal-box">
-        <h3>☁️ Get Share Link</h3>
+        <h3>Get Share Link</h3>
         <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;line-height:1.6;margin-bottom:8px;">This will upload the file to a third-party server so others can download it via a link.</p>
         <div style="background:rgba(255,170,0,0.08);border:1px solid rgba(255,170,0,0.25);border-radius:10px;padding:12px 14px;margin:12px 0;text-align:left;">
-            <div style="color:rgba(255,170,0,0.9);font-size:0.82rem;font-weight:600;margin-bottom:4px;">⚠️ Important</div>
+            <div style="color:rgba(255,170,0,0.9);font-size:0.82rem;font-weight:600;margin-bottom:4px;">Important</div>
             <div style="color:rgba(255,255,255,0.55);font-size:0.8rem;line-height:1.5;">The file will be <strong style="color:rgba(255,255,255,0.8);">publicly accessible</strong> via the link. Anyone with the link can download it.<br>Uploaded to: <span class="text-primary">gofile.io → litterbox → 0x0.st</span> (fallback order)</div>
         </div>
         <div style="display:flex;gap:10px;margin-top:16px;">
@@ -420,7 +420,7 @@ function toggleHelpModal() {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 
 
 <div id="helpModal" style="display:none;position:fixed;inset:0;z-index:9998;background:#0b0f14;overflow-y:auto;padding:80px 16px 40px;">

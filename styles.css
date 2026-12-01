@@ -490,3 +490,10 @@ details p { color:var(--muted); line-height:1.65; margin-top:12px; max-width:40e
 
 .rn { display:flex; gap:10px; align-items:center; margin-top:12px; font-size:.88rem; color:var(--muted); cursor:pointer; } .rn input { accent-color:var(--primary); } .rn b { color:#fff; }
 .room-code-big { overflow-wrap:anywhere; font-size:clamp(1.6rem,7vw,3rem); } #joinCode { font-size:clamp(1.1rem,5vw,1.8rem); }
+
+.btn-outline { background:transparent; border:1px solid var(--line); color:#fff; border-radius:12px; padding:13px 20px; font-weight:600; font-size:.95rem; transition:transform .2s,border-color .2s; } .btn-outline:hover { background:rgba(0,210,255,.06); border-color:rgba(0,210,255,.45); transform:translateY(-1px); }
+.net-badge { display:flex !important; width:max-content; margin:14px auto !important; background:transparent; border:1px solid var(--line); color:var(--muted); font-size:.8rem; }
+.wait-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--primary); margin-right:10px; animation:pulseDot 1.4s infinite; vertical-align:middle; }
+@keyframes pulseDot { 0%,100%{opacity:.25} 50%{opacity:1} }
+.copy-hint { font-size:.8rem; letter-spacing:.5px; }
+#csDropZone { background:var(--bg); border-color:var(--line) !important; border-width:1px !important; }
