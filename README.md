@@ -3,11 +3,11 @@
 
   # ⚡ Yunze Universal Transfer
 
-  **Free, private, peer-to-peer file sharing — no accounts, no servers, no size limits.**
+  **Free, private, peer-to-peer file sharing — no account needed, no servers holding your files, no size limits.**
 
   [![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-yellow.svg)](LICENSE)
   [![Live Site](https://img.shields.io/badge/Live-yunzetransfer.pages.dev-blue)](https://yunzetransfer.pages.dev)
-  ![Version](https://img.shields.io/badge/version-1.2.0-brightgreen)
+  ![Version](https://img.shields.io/badge/version-2.0.0-brightgreen)
 
   🔗 **Live app:** [yunzetransfer.com](https://yunzetransfer.com)
 </div>
@@ -29,6 +29,7 @@
 - [QR Code System](#qr-code-system)
 - [Chat & Messaging Layer](#chat--messaging-layer)
 - [Cloud Share (gofile.io Fallback)](#cloud-share-gofileio-fallback)
+- [Optional Accounts](#optional-accounts)
 - [Screen Wake Lock](#screen-wake-lock)
 - [Clipboard Handling](#clipboard-handling)
 - [Full File Structure](#full-file-structure)
@@ -61,9 +62,7 @@ This README documents not just *what* Yunze does, but *how* it does it, down to 
 
 ## Screenshots
 
-| Home | Room Code | Active Transfer |
-|------|-----------|------------------|
-| ![Home screen](screenshots/home.png) | ![Room code](screenshots/room-code.png) | ![Active transfer](screenshots/transfer.png) |
+![Yunze home screen](screenshots/home.png)
 
 ## Feature Overview
 
@@ -80,6 +79,8 @@ This README documents not just *what* Yunze does, but *how* it does it, down to 
 | 📱 Screen Wake Lock | Keeps the screen from sleeping mid-transfer using the Screen Wake Lock API |
 | ☁️ Cloud Share fallback | Optional one-way upload via gofile.io for when both devices can't be online simultaneously |
 | 📲 PWA support | Installable to your home screen via `manifest.json`, works like a native app shell |
+| 👤 Optional accounts | Sign in with Google or email to get a display name, a fixed room name, saved devices and transfer history. Sending files never requires an account |
+| ✉️ Branded auth emails | Confirmation and password-reset emails are sent from `no-reply@yunzetransfer.com` |
 
 ## Deep Dive: How Peer-to-Peer Transfer Works
 
@@ -155,6 +156,20 @@ For cases where both devices can't be online at the same time, Yunze offers an o
 
 This is clearly separated from the default P2P flow in the UI — it's an explicit opt-in ("Cloud Share (No P2P needed)"), not the default path. Links are subject to gofile.io's own retention policy (approximately 10 days of inactivity before deletion).
 
+## Optional Accounts
+
+Everything in Yunze works without an account. Signing in is an extra layer, handled in `auth.js`:
+
+- **Sign-in:** Google (OAuth) and email + password, via [Supabase Auth](https://supabase.com/auth). New email accounts must confirm their address; password reset is supported. The sign-in dialog requires accepting the Terms and Privacy Policy before Google sign-in or account creation.
+- **Sessions:** stored by the Supabase client in the browser and refreshed automatically, so you stay signed in until you press **Sign out**.
+- **Display name:** asked at sign-up (or on first Google sign-in), editable any time in **My account**. Stored as user metadata.
+- **My account:** a fixed room name (3 to 24 letters, numbers or dashes, unique), saved device names, and the 20 most recent transfers.
+- **Transfer history:** `app.js` dispatches a `yunze:transfer` event when a file finishes sending or receiving; `auth.js` listens and, only if you are signed in, stores the file name, size and direction. The file itself is never stored.
+- **Database:** three Postgres tables (`profiles`, `devices`, `transfers`), each with Row Level Security so a user can only read and change their own rows. The publishable Supabase key in `auth.js` is safe to expose because RLS enforces access.
+- **Email:** confirmation and reset emails go through [Resend](https://resend.com) SMTP from a verified `yunzetransfer.com` sender.
+
+> **Not wired yet:** the saved room name and device list are stored but not yet used to connect (see the [Roadmap](#roadmap)).
+
 ## Screen Wake Lock
 
 Large transfers can take a while, and mobile browsers aggressively dim/lock the screen to save battery — which can interrupt an in-progress WebRTC session if the tab gets backgrounded. Yunze requests a **Screen Wake Lock** (`_acquireWakeLock()`) using the native `navigator.wakeLock` API for the duration of an active transfer, and releases it afterward (`_releaseWakeLock()`). It also re-acquires the lock if the tab's visibility changes mid-session (e.g. the user briefly switched apps and came back).
@@ -171,10 +186,14 @@ Copying the room code or link (`copyToClipboard()`) primarily uses the modern `n
 ├── index.html            # Main single-page app: room UI, transfer UI, Cloud Share, Help modal,
 │                           #   About/Privacy/P2P/Security overlays, footer
 ├── app.js                 # All application logic (~1650 lines, 80+ functions) — see reference below
+├── auth.js                 # Optional accounts: Supabase auth (Google + email), profile menu, My account, transfer history
 ├── styles.css              # All styling: CSS variables, layout, responsive breakpoints, animations
+├── privacy.html / terms.html   # Privacy Policy and Terms of Service (linked from the sign-in dialog and Google consent screen)
 ├── sitemap.xml                    # XML sitemap (homepage only)
 ├── manifest.json                   # PWA manifest (icons, name, theme color, display mode)
-├── favicon.ico / yunze-icon.png     # App icons (ICO + PNG, used for favicon, PWA icon, OG image)
+├── favicon.ico / favicon.svg          # Favicons
+├── yunze-icon.png / icon-192.png / apple-touch-icon.png   # App icons (PWA, home screen, social preview)
+├── logo-mark.svg                      # Logo mark (white Y with two cyan nodes), transparent background
 ├── _redirects                        # Cloudflare Pages SPA fallback rule (all paths → index.html)
 ├── LICENSE                             # BSD 3-Clause License (+ trademark carve-out)
 └── README.md                            # This file
@@ -208,12 +227,14 @@ Copying the room code or link (`copyToClipboard()`) primarily uses the modern `n
 
 ## Design System
 
-Colors, spacing, and effects are defined as CSS custom properties at the top of `styles.css`, making the whole visual theme adjustable from one place. Key characteristics:
+Colors, spacing and effects are CSS custom properties at the top of `styles.css`. Key characteristics:
 
-- **Dark, gradient-based background** (`#0f0c29` → mid → light tones), consistent across the entire app
-- **Glassmorphism-style cards**: semi-transparent backgrounds with subtle borders and `backdrop-filter: blur()`
-- **Responsive breakpoints** for mobile-first layout (logo size, padding, and container width all scale down on narrow viewports)
-- **CSS keyframe animations**: `fadeIn`, `fadeInDown`, `fadeInUp` for view transitions and toasts
+- **Near-black ground** (`--bg`) with surfaces one step lighter, thin 1px borders and a single cyan accent (`--primary`). No gradients on controls, no purple.
+- **Typography:** Inter for text, Inter Tight for headlines, JetBrains Mono for room codes (loaded from Google Fonts with system fallbacks).
+- **Layout:** a landing page (hero, strip of facts, how it works, feature cards, use cases, comparison table, FAQ, closing call to action), with the room card opening as a dialog from **Start sending**. Transfer and chat is an app-style full-height screen.
+- **Buttons:** one accent button, one white button and one outline style. SVG line icons instead of emoji.
+- **Motion:** a hero animation, scroll-in reveals and small hover lifts; all disabled under `prefers-reduced-motion`.
+- **Accessibility:** visible keyboard focus rings and large touch targets on mobile.
 
 ## Browser APIs Used
 
@@ -227,7 +248,8 @@ Colors, spacing, and effects are defined as CSS custom properties at the top of 
 
 ## Tech Stack
 
-- **Frontend:** Vanilla JavaScript (ES6+), HTML5, CSS3 — no framework, no build step, no bundler, no npm dependencies to install
+- **Frontend:** Vanilla JavaScript (ES6+), HTML5, CSS3 — no framework, no build step, no bundler, no npm dependencies to install (the Supabase client is loaded from a CDN)
+- **Accounts and data:** [Supabase](https://supabase.com) (Auth, Postgres with Row Level Security), Google OAuth, [Resend](https://resend.com) for email
 - **P2P layer:** [PeerJS](https://peerjs.com) 1.5.2 (loaded via CDN), wrapping the native WebRTC API
 - **QR decoding fallback:** [jsQR](https://github.com/cozmo/jsQR) (loaded via CDN)
 - **Hosting:** [Cloudflare Pages](https://pages.dev) — global CDN, static file hosting, Git-connected auto-deploy
@@ -272,11 +294,11 @@ To deploy your own fork:
 
 - **No server-side file storage** — by default, files never touch any server; they move directly between the two connected devices over an encrypted WebRTC DataChannel.
 - **Encryption in transit** — DataChannels use DTLS, the same encryption class securing HTTPS traffic.
-- **No accounts, no cookies, no tracking** — Yunze does not require sign-up and does not set cookies or log file names/sizes/metadata anywhere.
+- **Accounts are optional** — nothing requires sign-up. If you do sign in, the browser stores your session locally (so you stay signed in), and we store your email, display name, room name, saved device names and a transfer history (file name, size, direction and date only — never the files). You can clear the history and remove devices from **My account**.
 - **Signaling metadata only** — the PeerJS signaling server sees connection setup information (used to establish the WebRTC link) but never sees file contents.
 - **Cloud Share caveat** — opting into the gofile.io upload path means that specific file is stored on gofile's infrastructure, subject to their policies. This is presented as a clearly separate, opt-in mode.
 
-Full details: [Privacy Policy](https://yunzetransfer.com) · [Security Guide](https://yunzetransfer.com)
+Full details: [Privacy Policy](https://yunzetransfer.com/privacy.html) · [Terms of Service](https://yunzetransfer.com/terms.html)
 
 ## Known Limitations
 
@@ -297,6 +319,13 @@ Full details: [Privacy Policy](https://yunzetransfer.com) · [Security Guide](ht
 
 ## Version History
 
+**v2.0.0**
+- Complete redesign: new landing page (animated hero, how it works, features, use cases, comparison table, FAQ), a dark design system with one accent color, SVG icons instead of emoji, redesigned transfer and chat screen, "Start sending" dialog for the room card.
+- Optional accounts (Supabase): Google and email/password sign-in, display name, persistent sessions, a **My account** dialog (room name, devices, recent transfers) protected by Row Level Security.
+- Email confirmation and password reset sent through Resend from the `yunzetransfer.com` domain.
+- New Privacy Policy and Terms of Service pages; sign-in requires accepting them.
+- Sending files without an account works exactly as before.
+
 **v1.2.0**
 - Added gallery picker in chat: tapping 📎 now shows a "Gallery" and "Files" option; Gallery opens the photo/video library directly on mobile.
 - Reverted About/Privacy/P2P/Security pages back to in-app overlays (were briefly separate HTML files; consolidated back for a cleaner single-page experience).
@@ -312,6 +341,9 @@ Full details: [Privacy Policy](https://yunzetransfer.com) · [Security Guide](ht
 
 ## Roadmap
 
+- [x] Optional accounts with Google and email sign-in
+- [ ] One-tap device pairing for signed-in users (connect without typing a code)
+- [ ] Join a room by its saved room name
 - [ ] Transfer resume after a dropped connection
 - [ ] Multi-peer / group transfer sessions
 - [ ] Optional additional end-to-end encryption layer on top of DTLS
@@ -331,8 +363,11 @@ For direct P2P transfer, yes. If that's not possible, use the Cloud Share fallba
 **Why does the room code look like `yunze-abcde` internally?**
 The 5-character code you see and share is converted into a PeerJS peer ID by prefixing it (`peerIdOf()` in `app.js`) — this is purely an internal naming convention for the signaling layer, not something you need to type differently.
 
+**Do I need an account?**
+No. Sending and receiving files never requires one. A free account adds a display name, a fixed room name, saved devices and a history of recent transfers.
+
 **Is it really free?**
-Yes, completely — no subscriptions, no premium tier, no ads.
+Yes — no subscriptions and no ads. Sending files needs no account; an optional free account adds extras such as saved devices and history.
 
 ## Contributing
 

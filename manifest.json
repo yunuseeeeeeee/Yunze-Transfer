@@ -6,11 +6,17 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f0c29",
-  "theme_color": "#00d2ff",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "lang": "en",
   "categories": ["utilities", "productivity"],
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "yunze-icon.png",
       "sizes": "512x512",
